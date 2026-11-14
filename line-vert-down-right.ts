@@ -211,3 +211,25 @@ class LineVertDownRight {
         this.curr.startUpdating(cb)
     }
 }
+
+class Renderer {
+
+    lvdr: LineVertDownRight = new LineVertDownRight()
+    animator: Animator = new Animator()
+
+    render(context: CanvasRenderingContext2D) {
+        this.lvdr.draw(context)
+    }
+
+    handleTap(cb: () => void) {
+        this.lvdr.startUpdating(() => {
+            this.animator.start(() => {
+                cb()
+                this.lvdr.update(() => {
+                    this.animator.stop()
+                    cb()
+                })
+            })
+        })
+    }
+}
