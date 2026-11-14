@@ -64,8 +64,8 @@ class DrawingUtil {
 
     static drawLVDRNode(context: CanvasRenderingContext2D, i: number, scale: number) {
         context.lineCap = 'round'
-        context.lineWidth = Math.min(w, h) / sizeFactor
         context.strokeStyle = colors[i]
+        context.lineWidth = Math.min(w, h) / strokeFactor
         DrawingUtil.drawLineVertDownRight(context, scale)
     }
 }
