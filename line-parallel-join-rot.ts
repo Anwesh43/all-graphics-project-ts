@@ -6,7 +6,7 @@ const colors: Array<string> = [
     "#00C853"
 ]
 const parts: number = 5
-const scGap: number = 0.04 / (parts * parts)
+const scGap: number = 0.04 / (parts * (parts - 2))
 const strokeFactor: number = 90
 const sizeFactor: number = 5.9
 const delay: number = 20
