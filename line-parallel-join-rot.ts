@@ -136,6 +136,7 @@ class Animator {
     _animate(cb: () => void) {
         requestAnimationFrame(() => {
             if (this.animated) {
+                console.log("Animating")
                 this._animate(cb)
             }
         })
@@ -237,6 +238,7 @@ class Renderer {
                 cb()
                 this.lpjr.update(() => {
                     this.animator.stop()
+                    cb()
                 })
             })
         })
