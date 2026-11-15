@@ -113,7 +113,7 @@ class State {
 
     update(cb: () => void) {
         this.scale += this.dir * scGap
-        if (Math.abs(this.scale = this.prevScale) > 1) {
+        if (Math.abs(this.scale - this.prevScale) > 1) {
             this.scale = this.prevScale + this.dir
             this.dir = 0
             this.prevScale = this.scale
