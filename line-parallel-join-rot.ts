@@ -124,3 +124,24 @@ class State {
         }
     }
 }
+
+class Animator {
+
+    animated: boolean = false
+
+    start(cb: () => void) {
+        if (!this.animated) {
+            requestAnimationFrame(() => {
+                if (this.animated) {
+                    cb()
+                }
+            })
+        }
+    }
+
+    stop() {
+        if (this.animated) {
+            this.animated = false
+        }
+    }
+}
