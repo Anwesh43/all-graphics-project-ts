@@ -139,6 +139,7 @@ class Animator {
         requestAnimationFrame(() => {
             if (this.animated) {
                 console.log("Animating")
+                cb()
                 this._animate(cb)
             }
         })
