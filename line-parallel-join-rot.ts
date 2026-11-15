@@ -129,12 +129,19 @@ class Animator {
 
     animated: boolean = false
 
+    _animate(cb: () => void) {
+        requestAnimationFrame(() => {
+            if (this.animated) {
+                this._animate(cb)
+            }
+        })
+    }
+
     start(cb: () => void) {
         if (!this.animated) {
-            requestAnimationFrame(() => {
-                if (this.animated) {
-                    cb()
-                }
+            this.animated = true
+            this._animate(() => {
+                cb()
             })
         }
     }
@@ -208,5 +215,26 @@ class LineParallelJoinRot {
 
     startUpdating(cb: () => void) {
         this.curr.startUpdating(cb)
+    }
+}
+
+class Renderer {
+
+    lpjr: LineParallelJoinRot = new LineParallelJoinRot()
+    animator: Animator = new Animator()
+
+    render(context: CanvasRenderingContext2D) {
+        this.lpjr.draw(context)
+    }
+
+    handleTap(cb: () => void) {
+        this.lpjr.startUpdating(() => {
+            this.animator.start(() => {
+                cb()
+                this.lpjr.update(() => {
+                    this.animator.stop()
+                })
+            })
+        })
     }
 }
