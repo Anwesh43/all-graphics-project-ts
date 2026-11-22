@@ -212,3 +212,25 @@ class LineParallelBentDown {
         this.curr.startUpdating(cb)
     }
 }
+
+class Renderer {
+
+    lpbd: LineParallelBentDown = new LineParallelBentDown()
+    animator: Animator = new Animator()
+
+    render(context: CanvasRenderingContext2D) {
+        this.lpbd.draw(context)
+    }
+
+    handleTap(cb: () => void) {
+        this.lpbd.startUpdating(() => {
+            this.animator.start(() => {
+                cb()
+                this.lpbd.update(() => {
+                    this.animator.stop()
+                    cb()
+                })
+            })
+        })
+    }
+}
