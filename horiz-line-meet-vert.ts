@@ -209,3 +209,25 @@ class HorizLineMeetVert {
         this.curr.startUpdating(cb)
     }
 }
+
+class Renderer {
+
+    hlmv: HorizLineMeetVert = new HorizLineMeetVert()
+    animator: Animator = new Animator()
+
+    render(context: CanvasRenderingContext2D) {
+        this.hlmv.draw(context)
+    }
+
+    handleTap(cb: () => void) {
+        this.hlmv.startUpdating(() => {
+            this.animator.start(() => {
+                cb()
+                this.hlmv.update(() => {
+                    this.animator.stop()
+                    cb()
+                })
+            })
+        })
+    }
+}
