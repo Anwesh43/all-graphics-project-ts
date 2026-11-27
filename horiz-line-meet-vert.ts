@@ -53,7 +53,7 @@ class DrawingUtil {
             context.rotate(rot * dsc(2))
             for (let j = 0; j < 2; j++) {
                 DrawingUtil.drawXY(context, (w / 2) * (1 - 2 * j) * (1 - dsc(0)), -size, () => {
-                    context.rotate(rot * ((1 - 2 * j) * dsc(1) + j * dsc(3)))
+                    context.rotate(deg * ((1 - 2 * j) * dsc(1) + j * dsc(3)))
                     DrawingUtil.drawLine(context, 0, 0, size * (1 - 2 * j), 0)
                 })
             }
