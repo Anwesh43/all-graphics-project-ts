@@ -208,3 +208,25 @@ class ParallelLineBentLeft {
         this.curr.startUpdating(cb)
     }
 }
+
+class Renderer {
+
+    plbl: ParallelLineBentLeft = new ParallelLineBentLeft()
+    animator: Animator = new Animator()
+
+    render(context: CanvasRenderingContext2D) {
+        this.plbl.draw(context)
+    }
+
+    handleTap(cb: () => void) {
+        this.plbl.startUpdating(() => {
+            this.animator.start(() => {
+                cb()
+                this.plbl.update(() => {
+                    this.animator.stop()
+                    cb()
+                })
+            })
+        })
+    }
+}
