@@ -210,3 +210,25 @@ class LeftBiLineBent {
         this.curr.startUpdating(cb)
     }
 }
+
+class Renderer {
+
+    lblb: LeftBiLineBent = new LeftBiLineBent()
+    animator: Animator = new Animator()
+
+    render(context: CanvasRenderingContext2D) {
+        this.lblb.draw(context)
+    }
+
+    handleTap(cb: () => void) {
+        this.lblb.startUpdating(() => {
+            this.animator.start(() => {
+                cb()
+                this.lblb.update(() => {
+                    this.animator.stop()
+                    cb()
+                })
+            })
+        })
+    }
+}
