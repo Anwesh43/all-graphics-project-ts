@@ -207,3 +207,25 @@ class LinePerpMoveAway {
         this.curr.startUpdating(cb)
     }
 }
+
+class Renderer {
+
+    lpma: LinePerpMoveAway = new LinePerpMoveAway()
+    animator: Animator = new Animator()
+
+    render(context: CanvasRenderingContext2D) {
+        this.lpma.draw(context)
+    }
+
+    handleTap(cb: () => void) {
+        this.lpma.startUpdating(() => {
+            this.animator.start(() => {
+                cb()
+                this.lpma.update(() => {
+                    this.animator.stop()
+                    cb()
+                })
+            })
+        })
+    }
+}
