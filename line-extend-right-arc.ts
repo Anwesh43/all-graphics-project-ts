@@ -70,7 +70,7 @@ class DrawingUtil {
             DrawingUtil.drawXY(context, size, 0, () => {
                 DrawingUtil.drawLine(context, 0, 0, 0, -size * dsc(1))
             })
-            DrawingUtil.drawArc(context, size, 0, size, -90, 90)
+            DrawingUtil.drawArc(context, size, 0, size, -90, 90 * dsc(2))
         })
     }
 
