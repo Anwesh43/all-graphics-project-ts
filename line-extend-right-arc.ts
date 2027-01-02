@@ -223,3 +223,25 @@ class LineExtendRightArc {
         this.curr.startUpdating(cb)
     }
 }
+
+class Renderer {
+
+    lera: LineExtendRightArc = new LineExtendRightArc()
+    animator: Animator = new Animator()
+
+    render(context: CanvasRenderingContext2D) {
+        this.lera.draw(context)
+    }
+
+    handleTap(cb: () => void) {
+        this.lera.startUpdating(() => {
+            this.animator.start(() => {
+                cb()
+                this.lera.update(() => {
+                    this.animator.stop()
+                    cb()
+                })
+            })
+        })
+    }
+}
